@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Kali Mobile Terminal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    background: url("kali.jpg") center/cover no-repeat;
+    color: #00ff00;
+  }
+
+  #terminal-box {
+    min-height: 100vh;
+    background: rgba(0,0,0,0.85);
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  .prompt {
+    color: #00ff00;
+  }
+
+  .line {
+    outline: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+    caret-color: #00ff00;
+    margin-bottom: 10px;
+  }
+
+  /* Cursor ترمنال */
+  .line::after {
+    content: "|";
+    animation: blink 1s infinite;
+    margin-left: 2px;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  #focusBtn {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: #00ff00;
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    border-radius: 5px;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="terminal-box" id="terminal">
+  <div class="prompt">root@kali:~#</div>
+  <div class="line" contenteditable="true"></div>
+</div>
+
+<button id="focusBtn">⌨️ اكتب</button>
+
+<script>
+  const terminal = document.getElementById("terminal-box");
+  const btn = document.getElementById("focusBtn");
+
+  function newLine() {
+    const prompt = document.createElement("div");
+    prompt.className = "prompt";
+    prompt.textContent = "root@kali:~#";
+
+    const line = document.createElement("div");
+    line.className = "line";
+    line.contentEditable = "true";
+
+    terminal.appendChild(prompt);
+    terminal.appendChild(line);
+    line.focus();
+    window.scrollTo(0, document.body.scrollHeight);
+
+    line.addEventListener("keydown", handleEnter);
+  }
+
+  function handleEnter(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      newLine();
+    }
+  }
+
+  // أول سطر
+  document.querySelector(".line").addEventListener("keydown", handleEnter);
+
+  btn.onclick = () => {
+    document.querySelectorAll(".line").at(-1).focus();
+  };
+</script>
+
+</body>
+</html>
